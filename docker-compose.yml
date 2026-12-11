@@ -1,0 +1,79 @@
+services:
+  gateway:
+    build:
+      context: ./app
+      args:
+        SERVICE: gateway
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: ":8080"
+      IDENTITY_URL: "http://identity:8081"
+      CATALOG_URL: "http://catalog:8082"
+      INVENTORY_URL: "http://inventory:8083"
+      PAYMENT_URL: "http://payments:8084"
+      ORDER_URL: "http://orders:8085"
+    depends_on:
+      - identity
+      - catalog
+      - inventory
+      - payments
+      - orders
+
+  identity:
+    build:
+      context: ./app
+      args:
+        SERVICE: identity
+    environment:
+      PORT: ":8081"
+      IDENTITY_DELAY_MS: "0"
+
+  catalog:
+    build:
+      context: ./app
+      args:
+        SERVICE: catalog
+    environment:
+      PORT: ":8082"
+      CATALOG_DELAY_MS: "0"
+      CATALOG_SEARCH_DELAY_MS: "0"
+      CATALOG_DETAIL_DELAY_MS: "0"
+
+  inventory:
+    build:
+      context: ./app
+      args:
+        SERVICE: inventory
+    environment:
+      PORT: ":8083"
+      INVENTORY_READ_DELAY_MS: "0"
+      INVENTORY_WRITE_DELAY_MS: "0"
+
+  payments:
+    build:
+      context: ./app
+      args:
+        SERVICE: payments
+    environment:
+      PORT: ":8084"
+      PAYMENT_DELAY_MS: "0"
+
+  orders:
+    build:
+      context: ./app
+      args:
+        SERVICE: orders
+    environment:
+      PORT: ":8085"
+      IDENTITY_URL: "http://identity:8081"
+      CATALOG_URL: "http://catalog:8082"
+      INVENTORY_URL: "http://inventory:8083"
+      PAYMENT_URL: "http://payments:8084"
+      ORDER_READ_DELAY_MS: "0"
+      ORDER_WRITE_DELAY_MS: "0"
+    depends_on:
+      - identity
+      - catalog
+      - inventory
+      - payments
